@@ -1,0 +1,200 @@
+{
+  "project_name": "ChurnPredict",
+  "training_date": "2026-12-04T04:10:29.999788+00:00",
+  "python_version": "3.14.7",
+  "sklearn_version": "1.9.1",
+  "pandas_version": "3.0.6",
+  "numpy_version": "2.5.4",
+  "joblib_version": "1.6.0",
+  "dataset": {
+    "name": "Telco Customer Churn (IBM Sample Data)",
+    "path": "data/telco_churn.csv",
+    "rows": 7021,
+    "features": 19,
+    "churn_rate": 0.2644922375729953
+  },
+  "target": "Churn",
+  "positive_class": "Yes",
+  "decision_threshold": 0.32,
+  "final_model_name": "Hist Gradient Boosting",
+  "best_hyperparameters": {
+    "model__max_depth": 3,
+    "model__max_iter": 200
+  },
+  "metrics": {
+    "roc_auc": 0.8394903662992224,
+    "pr_auc": 0.6492741568681235,
+    "accuracy": 0.7615658362989324,
+    "precision": 0.5370741482965932,
+    "recall": 0.7204301075268817,
+    "f1": 0.6153846153846154,
+    "confusion_matrix": {
+      "true_negative": 802,
+      "false_positive": 231,
+      "false_negative": 104,
+      "true_positive": 268
+    },
+    "threshold": 0.32
+  },
+  "model_comparison": [
+    {
+      "model": "Hist Gradient Boosting",
+      "cv_roc_auc": 0.8476004564521359,
+      "roc_auc": 0.8394903662992224,
+      "pr_auc": 0.6492741568681235,
+      "accuracy": 0.802846975088968,
+      "precision": 0.6678445229681979,
+      "recall": 0.5080645161290323,
+      "f1": 0.5770992366412214
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc": 0.8473259594844658,
+      "roc_auc": 0.84192221216001,
+      "pr_auc": 0.6569880082634948,
+      "accuracy": 0.7608540925266903,
+      "precision": 0.5338345864661654,
+      "recall": 0.7634408602150538,
+      "f1": 0.6283185840707964
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc": 0.8459623004967624,
+      "roc_auc": 0.8397362832963806,
+      "pr_auc": 0.6352083240940443,
+      "accuracy": 0.7402135231316725,
+      "precision": 0.5060869565217392,
+      "recall": 0.782258064516129,
+      "f1": 0.614572333685322
+    },
+    {
+      "model": "Dummy (baseline)",
+      "cv_roc_auc": 0.5,
+      "roc_auc": 0.5,
+      "pr_auc": 0.26476868327402137,
+      "accuracy": 0.7352313167259786,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "tenure",
+      "importance_mean": 0.07868120829820224,
+      "importance_std": 0.00773612639490705
+    },
+    {
+      "feature": "Contract",
+      "importance_mean": 0.06967518138004969,
+      "importance_std": 0.006798451357138521
+    },
+    {
+      "feature": "InternetService",
+      "importance_mean": 0.04208212326556947,
+      "importance_std": 0.006830434549050048
+    },
+    {
+      "feature": "TotalCharges",
+      "importance_mean": 0.010953585443795544,
+      "importance_std": 0.0032086115731954938
+    },
+    {
+      "feature": "PaymentMethod",
+      "importance_mean": 0.004411802974945034,
+      "importance_std": 0.0029053633265562558
+    },
+    {
+      "feature": "TechSupport",
+      "importance_mean": 0.003145265382173157,
+      "importance_std": 0.0012532732912580557
+    },
+    {
+      "feature": "OnlineSecurity",
+      "importance_mean": 0.0020464457837595096,
+      "importance_std": 0.0012805308433391197
+    },
+    {
+      "feature": "SeniorCitizen",
+      "importance_mean": 0.0009783332812874023,
+      "importance_std": 0.0009159580958738449
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance_mean": 0.0009468454964660089,
+      "importance_std": 0.0035466753022186867
+    },
+    {
+      "feature": "StreamingMovies",
+      "importance_mean": 0.0009365664262144247,
+      "importance_std": 0.0011731033228874566
+    },
+    {
+      "feature": "OnlineBackup",
+      "importance_mean": 0.0009287595374157243,
+      "importance_std": 0.00021427014166391228
+    },
+    {
+      "feature": "PaperlessBilling",
+      "importance_mean": 0.0008240171127001705,
+      "importance_std": 0.0015515067385595334
+    },
+    {
+      "feature": "gender",
+      "importance_mean": 0.000534641767895927,
+      "importance_std": 0.000311196690039748
+    },
+    {
+      "feature": "MultipleLines",
+      "importance_mean": 0.0001783874090497406,
+      "importance_std": 0.0009747974734930121
+    },
+    {
+      "feature": "StreamingTV",
+      "importance_mean": 1.0409185064819138e-05,
+      "importance_std": 0.0014431159412919825
+    },
+    {
+      "feature": "PhoneService",
+      "importance_mean": -1.3141596144528034e-05,
+      "importance_std": 0.0006995699986086496
+    },
+    {
+      "feature": "Dependents",
+      "importance_mean": -7.013188437482443e-05,
+      "importance_std": 0.0005377025004382713
+    },
+    {
+      "feature": "Partner",
+      "importance_mean": -0.0002221059863223851,
+      "importance_std": 0.00015343957277813493
+    },
+    {
+      "feature": "DeviceProtection",
+      "importance_mean": -0.00031682957041293534,
+      "importance_std": 0.0004807214116553663
+    }
+  ],
+  "raw_feature_names": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "limitation_note": "Mô hình được huấn luyện trên dữ liệu mẫu Telco công khai, phục vụ mục đích học thuật. Kết quả không nên dùng để ra quyết định kinh doanh thực tế khi chưa kiểm định lại trên dữ liệu của doanh nghiệp."
+}
