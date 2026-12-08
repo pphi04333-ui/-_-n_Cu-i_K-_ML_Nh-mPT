@@ -350,6 +350,38 @@ def tune_threshold(
     return round(best_threshold, 2)
 
 
+def compare_tuned_thresholds(
+    fitted: dict[str, Pipeline],
+    X_train: pd.DataFrame,
+    y_train: pd.Series,
+    X_test: pd.DataFrame,
+    y_test: pd.Series,
+) -> pd.DataFrame:
+    """Bảng 4 trong báo cáo: cả 3 mô hình cùng chọn ngưỡng theo F1 trên out-of-fold."""
+    rows = []
+    for name in ["Hist Gradient Boosting", "Random Forest", "Logistic Regression"]:
+        pipeline = fitted[name]
+        threshold = tune_threshold(pipeline, X_train, y_train)
+        m = evaluate(pipeline, X_test, y_test, threshold=threshold)
+        rows.append(
+            {
+                "model": name,
+                "threshold": threshold,
+                "precision": m["precision"],
+                "recall": m["recall"],
+                "f1": m["f1"],
+            }
+        )
+    tuned = pd.DataFrame(rows)
+    print("=== BANG 4 (model | nguong | precision | recall | F1) ===")
+    for r in rows:  # in sẵn dạng dấu phẩy để chép vào Word
+        print(
+            f"{r['model']} | {r['threshold']:.2f} | {r['precision']:.4f} | "
+            f"{r['recall']:.4f} | {r['f1']:.4f}".replace(".", ",")
+        )
+    return tuned
+
+
 def compute_feature_importance(
     pipeline: Pipeline,
     X_test: pd.DataFrame,
@@ -486,7 +518,7 @@ def main() -> None:
     )
     logging.info("Train: %s | Test: %s", X_train.shape, X_test.shape)
 
-    results, _, best_params, best_pipeline = compare_models(X_train, y_train, X_test, y_test)
+    results, fitted, best_params, best_pipeline = compare_models(X_train, y_train, X_test, y_test)
     best_model_name = str(results.iloc[0]["model"])
 
     logging.info("Mô hình được chọn: %s", best_model_name)
@@ -494,6 +526,9 @@ def main() -> None:
     metrics = evaluate(best_pipeline, X_test, y_test, threshold=threshold)
     metrics["threshold"] = threshold
     logging.info("Chỉ số trên tập test: %s", json.dumps(metrics, indent=2))
+
+    tuned = compare_tuned_thresholds(fitted, X_train, y_train, X_test, y_test)
+    logging.info("Bảng 4 (ngưỡng riêng từng mô hình):\n%s", tuned.to_string(index=False))
 
     importance = compute_feature_importance(best_pipeline, X_test, y_test)
     logging.info(
